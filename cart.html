@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Зелёный магазин: десять многоразовых вещей, интерактивный каталог, избранное, корзина и учебная заявка."
+    />
+    <meta name="theme-color" content="#244c35" />
+    <title>Корзина — Зелёный магазин</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <script src="js/data.js" defer=""></script>
+    <script src="js/store.js" defer=""></script>
+    <script src="js/ui.js" defer=""></script>
+    <script src="js/catalog.js" defer=""></script>
+    <script src="js/product.js" defer=""></script>
+    <script src="js/cart.js" defer=""></script>
+    <script src="js/modal.js" defer=""></script>
+    <script src="js/validation.js" defer=""></script>
+    <script src="js/main.js" defer=""></script>
+  </head>
+  <body id="top" data-page="cart">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <div class="announcement">Меньше одноразового. Больше любимых вещей.</div>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html"
+          ><img
+            class="brand__icon"
+            src="images/favicon.svg"
+            alt=""
+            width="40"
+            height="40"
+          /><span
+            >зелёный<span class="brand__caption"
+              >магазин повседневных вещей</span
+            ></span
+          ></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          hidden=""
+        >
+          <span class="menu-toggle__icon" aria-hidden="true">☰</span
+          ><span>Меню</span>
+        </button>
+        <nav
+          class="site-nav"
+          aria-label="Основная навигация"
+          id="site-navigation"
+        >
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">О товаре</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Заявка</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link site-nav__link--active"
+                href="cart.html"
+                aria-current="page"
+                >Корзина
+                <span class="nav-counter" data-cart-count="" aria-hidden="true"
+                  >0</span
+                ></a
+              >
+            </li>
+          </ul>
+        </nav>
+        <a class="site-header__action" href="catalog.html?favorites=1"
+          >Избранное
+          <span data-favorites-count="" aria-hidden="true">0</span></a
+        >
+      </div>
+    </header>
+    <div
+      class="container site-status"
+      id="site-message"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <main class="container" id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol class="breadcrumbs__list">
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Корзина</li>
+        </ol>
+      </nav>
+      <section class="page-heading">
+        <p class="eyebrow">Всё выбранное рядом</p>
+        <h1>Ваша корзина</h1>
+        <p>
+          Меняйте количество и проверяйте сумму. Это учебный магазин: оплаты
+          здесь нет.
+        </p>
+      </section>
+      <section
+        class="empty-state"
+        id="cart-empty"
+        aria-labelledby="cart-empty-title"
+        hidden=""
+      >
+        <img src="images/bag.svg" alt="" width="180" height="150" />
+        <h2 id="cart-empty-title">Корзина пока пуста</h2>
+        <p>
+          Добавьте вещь из каталога — здесь появятся количество и итоговая
+          сумма.
+        </p>
+        <a class="button" href="catalog.html">Перейти в каталог ↗</a>
+      </section>
+      <div class="cart-layout" id="cart-content" hidden="">
+        <section aria-labelledby="cart-items-title">
+          <div class="section__heading">
+            <h2 id="cart-items-title" tabindex="-1">Выбранные вещи</h2>
+            <button class="text-button" id="cart-clear" type="button">
+              Очистить корзину
+            </button>
+          </div>
+          <ul class="cart-items" id="cart-items"></ul>
+        </section>
+        <aside class="cart-summary" aria-labelledby="cart-total-title">
+          <p class="eyebrow">Проверим вместе</p>
+          <h2 id="cart-total-title">Итого</h2>
+          <dl class="totals" id="cart-totals"></dl>
+          <form class="promo-form" id="promo-form">
+            <label for="promo-code">Промокод</label>
+            <div class="promo-form__row">
+              <input
+                type="text"
+                id="promo-code"
+                name="promo"
+                maxlength="20"
+                autocomplete="off"
+                aria-describedby="promo-hint promo-message"
+              /><button class="button button--small" type="submit">
+                Применить
+              </button>
+            </div>
+            <small id="promo-hint"
+              >Попробуйте GREEN10: скидка 10% на товары.</small
+            >
+            <p class="promo-message" id="promo-message" role="status"></p>
+            <button
+              class="text-button"
+              id="promo-remove"
+              type="button"
+              hidden=""
+            >
+              Убрать промокод
+            </button>
+          </form>
+          <a class="button cart-checkout" href="order.html">К заявке ↗</a>
+          <p class="cart-summary__note">
+            Доставка выбирается в заявке. Корзина и избранное сохраняются в этом
+            браузере.
+          </p>
+        </aside>
+      </div>
+      <noscript
+        ><div class="notice">
+          <h2>Включите JavaScript</h2>
+          <p>
+            Каталог и корзина этой версии работают через JavaScript. Для их
+            использования разрешите выполнение скриптов в браузере.
+          </p>
+        </div></noscript
+      >
+    </main>
+    <footer class="site-footer" id="contacts">
+      <div class="container site-footer__inner">
+        <div>
+          <a class="brand brand--footer" href="index.html"
+            >зелёный<span class="brand__caption"
+              >Вещи, к которым привыкаешь.</span
+            ></a
+          >
+          <p class="site-footer__note">
+            Учебный магазин. Товары, цены и условия<br />приведены для
+            демонстрации.
+          </p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Разделы главной">
+          <a href="index.html#advantages">Почему мы</a
+          ><a href="index.html#popular">Популярные товары</a
+          ><a href="index.html#faq">Вопросы и ответы</a>
+        </nav>
+        <div class="site-footer__nav">
+          <a href="contacts.html">Контакты и доставка ↗</a
+          ><a href="order.html">Форма заявки ↗</a
+          ><span>КР №4 · JavaScript · 2026</span>
+        </div>
+      </div>
+      <div class="container site-footer__bottom">
+        Киселев Максим Андреевич · ЭФБО-01-25<span
+          >Сделано для учебной практики</span
+        >
+      </div>
+    </footer>
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+  </body>
+</html>

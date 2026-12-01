@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Зелёный магазин: десять многоразовых вещей, интерактивный каталог, избранное, корзина и учебная заявка."
+    />
+    <meta name="theme-color" content="#244c35" />
+    <title>Каталог — Зелёный магазин</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <script src="js/data.js" defer=""></script>
+    <script src="js/store.js" defer=""></script>
+    <script src="js/ui.js" defer=""></script>
+    <script src="js/catalog.js" defer=""></script>
+    <script src="js/product.js" defer=""></script>
+    <script src="js/cart.js" defer=""></script>
+    <script src="js/modal.js" defer=""></script>
+    <script src="js/validation.js" defer=""></script>
+    <script src="js/main.js" defer=""></script>
+  </head>
+  <body id="top" data-page="catalog">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <div class="announcement">Меньше одноразового. Больше любимых вещей.</div>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html"
+          ><img
+            class="brand__icon"
+            src="images/favicon.svg"
+            alt=""
+            width="40"
+            height="40"
+          /><span
+            >зелёный<span class="brand__caption"
+              >магазин повседневных вещей</span
+            ></span
+          ></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          hidden=""
+        >
+          <span class="menu-toggle__icon" aria-hidden="true">☰</span
+          ><span>Меню</span>
+        </button>
+        <nav
+          class="site-nav"
+          aria-label="Основная навигация"
+          id="site-navigation"
+        >
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link site-nav__link--active"
+                href="catalog.html"
+                aria-current="page"
+                >Каталог</a
+              >
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">О товаре</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="order.html">Заявка</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="cart.html"
+                >Корзина
+                <span class="nav-counter" data-cart-count="" aria-hidden="true"
+                  >0</span
+                ></a
+              >
+            </li>
+          </ul>
+        </nav>
+        <a class="site-header__action" href="catalog.html?favorites=1"
+          >Избранное
+          <span data-favorites-count="" aria-hidden="true">0</span></a
+        >
+      </div>
+    </header>
+    <div
+      class="container site-status"
+      id="site-message"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <main class="container" id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol class="breadcrumbs__list">
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Каталог</li>
+        </ol>
+      </nav>
+      <section class="page-heading">
+        <p class="eyebrow">Для небольших перемен</p>
+        <h1>Вещи с продолжением</h1>
+        <p>Выбирайте то, чем будете пользоваться каждый день.</p>
+      </section>
+      <div class="catalog-layout">
+        <aside class="catalog-filters">
+          <div class="catalog-filters__head">
+            <div>
+              <p class="eyebrow">Подбор вещей</p>
+              <h2>Что ищем?</h2>
+            </div>
+            <button
+              class="filters-toggle"
+              type="button"
+              aria-expanded="true"
+              aria-controls="filter-options"
+              hidden=""
+            >
+              Скрыть
+            </button>
+          </div>
+          <div class="catalog-filters__body" id="filter-options">
+            <form
+              class="catalog-filters__form"
+              id="catalog-filter"
+              action="#catalog-results"
+            >
+              <label for="filter-search">Название товара</label
+              ><input
+                id="filter-search"
+                name="search"
+                type="search"
+                maxlength="80"
+                placeholder="Например, бутылка"
+              /><label for="filter-category">Категория</label
+              ><select id="filter-category" name="category">
+                <option value="all">Все категории</option>
+                <option value="everyday">В дорогу</option>
+                <option value="home">Для дома</option>
+                <option value="outdoor">На природу</option></select
+              ><label for="filter-sort">Сначала показать</label
+              ><select id="filter-sort" name="sort">
+                <option value="featured">По умолчанию</option>
+                <option value="price-asc">Дешевле</option>
+                <option value="price-desc">Дороже</option>
+                <option value="title">По названию А–Я</option>
+              </select>
+              <fieldset class="catalog-filters__group">
+                <legend>Стоимость</legend>
+                <label for="price-any"
+                  ><input
+                    id="price-any"
+                    type="radio"
+                    name="price"
+                    value="any"
+                    checked=""
+                  />
+                  Любая</label
+                ><label for="price-low"
+                  ><input
+                    id="price-low"
+                    type="radio"
+                    name="price"
+                    value="low"
+                  />
+                  До 1 000 ₽</label
+                ><label for="price-high"
+                  ><input
+                    id="price-high"
+                    type="radio"
+                    name="price"
+                    value="high"
+                  />
+                  Больше 1 000 ₽</label
+                >
+              </fieldset>
+              <fieldset class="catalog-filters__group">
+                <legend>Дополнительно</legend>
+                <label for="filter-available"
+                  ><input
+                    id="filter-available"
+                    type="checkbox"
+                    name="available"
+                  />
+                  Только в наличии</label
+                ><label for="filter-favorites"
+                  ><input
+                    id="filter-favorites"
+                    type="checkbox"
+                    name="favorites"
+                  />
+                  Только избранное</label
+                >
+              </fieldset>
+              <div class="catalog-filters__actions">
+                <button class="button button--small" type="submit">
+                  К результатам ↓</button
+                ><button class="text-button" type="reset">Сбросить</button>
+              </div>
+              <p class="catalog-filters__note">
+                Список меняется сразу при вводе и выборе условий.
+              </p>
+            </form>
+          </div>
+        </aside>
+        <div class="catalog-products" id="catalog-results">
+          <div class="catalog-products__intro">
+            <span
+              id="catalog-count"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              >Загружаем товары…</span
+            ><a href="#comparison">Сравнить товары ↓</a>
+          </div>
+          <h2 class="visually-hidden" id="catalog-results-title" tabindex="-1">
+            Результаты подбора
+          </h2>
+          <div
+            class="products-grid products-grid--catalog"
+            id="catalog-grid"
+            aria-labelledby="catalog-results-title"
+          ></div>
+          <section class="empty-state" id="catalog-empty" hidden="">
+            <span class="empty-state__symbol" aria-hidden="true">⌕</span>
+            <h2>Ничего не нашлось</h2>
+            <p id="catalog-empty-text">
+              Попробуйте другое название или измените условия.
+            </p>
+            <button class="button" type="button" id="catalog-reset-empty">
+              Сбросить все условия
+            </button>
+          </section>
+          <noscript
+            ><div class="notice">
+              <h2>Включите JavaScript</h2>
+              <p>
+                Каталог и корзина этой версии работают через JavaScript. Для их
+                использования разрешите выполнение скриптов в браузере.
+              </p>
+            </div></noscript
+          >
+        </div>
+      </div>
+      <section class="section" id="comparison">
+        <div class="section__heading">
+          <div>
+            <p class="eyebrow">Выбрать проще</p>
+            <h2>Три вещи — три привычки</h2>
+          </div>
+        </div>
+
+        <div id="comparison-content"></div>
+      </section>
+    </main>
+    <footer class="site-footer" id="contacts">
+      <div class="container site-footer__inner">
+        <div>
+          <a class="brand brand--footer" href="index.html"
+            >зелёный<span class="brand__caption"
+              >Вещи, к которым привыкаешь.</span
+            ></a
+          >
+          <p class="site-footer__note">
+            Учебный магазин. Товары, цены и условия<br />приведены для
+            демонстрации.
+          </p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Разделы главной">
+          <a href="index.html#advantages">Почему мы</a
+          ><a href="index.html#popular">Популярные товары</a
+          ><a href="index.html#faq">Вопросы и ответы</a>
+        </nav>
+        <div class="site-footer__nav">
+          <a href="contacts.html">Контакты и доставка ↗</a
+          ><a href="order.html">Форма заявки ↗</a
+          ><span>КР №4 · JavaScript · 2026</span>
+        </div>
+      </div>
+      <div class="container site-footer__bottom">
+        Киселев Максим Андреевич · ЭФБО-01-25<span
+          >Сделано для учебной практики</span
+        >
+      </div>
+    </footer>
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+  </body>
+</html>
