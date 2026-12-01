@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Зелёный магазин: десять многоразовых вещей, интерактивный каталог, избранное, корзина и учебная заявка."
+    />
+    <meta name="theme-color" content="#244c35" />
+    <title>Оформление заявки — Зелёный магазин</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <script src="js/data.js" defer=""></script>
+    <script src="js/store.js" defer=""></script>
+    <script src="js/ui.js" defer=""></script>
+    <script src="js/catalog.js" defer=""></script>
+    <script src="js/product.js" defer=""></script>
+    <script src="js/cart.js" defer=""></script>
+    <script src="js/modal.js" defer=""></script>
+    <script src="js/validation.js" defer=""></script>
+    <script src="js/main.js" defer=""></script>
+  </head>
+  <body id="top" data-page="order">
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <div class="announcement">Меньше одноразового. Больше любимых вещей.</div>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html"
+          ><img
+            class="brand__icon"
+            src="images/favicon.svg"
+            alt=""
+            width="40"
+            height="40"
+          /><span
+            >зелёный<span class="brand__caption"
+              >магазин повседневных вещей</span
+            ></span
+          ></a
+        >
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+          hidden=""
+        >
+          <span class="menu-toggle__icon" aria-hidden="true">☰</span
+          ><span>Меню</span>
+        </button>
+        <nav
+          class="site-nav"
+          aria-label="Основная навигация"
+          id="site-navigation"
+        >
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="index.html">Главная</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="catalog.html">Каталог</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="product.html">О товаре</a>
+            </li>
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link site-nav__link--active"
+                href="order.html"
+                aria-current="page"
+                >Заявка</a
+              >
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="contacts.html">Контакты</a>
+            </li>
+            <li class="site-nav__item">
+              <a class="site-nav__link" href="cart.html"
+                >Корзина
+                <span class="nav-counter" data-cart-count="" aria-hidden="true"
+                  >0</span
+                ></a
+              >
+            </li>
+          </ul>
+        </nav>
+        <a class="site-header__action" href="catalog.html?favorites=1"
+          >Избранное
+          <span data-favorites-count="" aria-hidden="true">0</span></a
+        >
+      </div>
+    </header>
+    <div
+      class="container site-status"
+      id="site-message"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+    <main class="container" id="main" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <ol class="breadcrumbs__list">
+          <li><a href="index.html">Главная</a></li>
+          <li aria-current="page">Заявка</li>
+        </ol>
+      </nav>
+      <section class="page-heading">
+        <p class="eyebrow">Завершаем выбор</p>
+        <h1>Подготовить заявку</h1>
+        <p>
+          Проверьте корзину и заполните контакты. Поля со звёздочкой
+          обязательны.
+        </p>
+      </section>
+      <div class="order-layout">
+        <form
+          class="order-form"
+          id="order-form"
+          data-validate="order"
+          action="#order-form"
+          method="post"
+        >
+          <div
+            class="form-errors"
+            id="order-errors"
+            role="alert"
+            tabindex="-1"
+            hidden=""
+          ></div>
+          <fieldset class="order-form__group">
+            <legend><span>01</span> Ваши контакты</legend>
+            <div class="order-form__grid">
+              <div class="order-form__field order-form__field--wide">
+                <label for="order-name">Имя *</label
+                ><input
+                  id="order-name"
+                  name="name"
+                  type="text"
+                  minlength="2"
+                  maxlength="80"
+                  autocomplete="given-name"
+                  required=""
+                /><small class="field-error" id="order-name-error"></small>
+              </div>
+              <div class="order-form__field">
+                <label for="order-email">Электронная почта *</label
+                ><input
+                  id="order-email"
+                  name="email"
+                  type="email"
+                  maxlength="120"
+                  autocomplete="email"
+                  required=""
+                /><small class="field-error" id="order-email-error"></small>
+              </div>
+              <div class="order-form__field">
+                <label for="order-phone">Телефон *</label
+                ><input
+                  id="order-phone"
+                  name="phone"
+                  type="tel"
+                  inputmode="tel"
+                  maxlength="30"
+                  autocomplete="tel"
+                  aria-describedby="phone-hint"
+                  required=""
+                /><small id="phone-hint"
+                  >11 цифр с 7 или 8: например, +7 (900) 123-45-67.</small
+                ><small class="field-error" id="order-phone-error"></small>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="order-form__group">
+            <legend><span>02</span> Получение и пожелания</legend>
+            <div class="order-form__delivery">
+              <label for="delivery-pickup"
+                ><input
+                  id="delivery-pickup"
+                  name="delivery"
+                  value="pickup"
+                  type="radio"
+                  checked=""
+                />
+                Самовывоз · бесплатно</label
+              ><label for="delivery-courier"
+                ><input
+                  id="delivery-courier"
+                  name="delivery"
+                  value="courier"
+                  type="radio"
+                />
+                Доставка · 300 ₽</label
+              >
+            </div>
+            <div class="order-form__field">
+              <label for="order-comment">Комментарий</label
+              ><textarea
+                id="order-comment"
+                name="comment"
+                rows="4"
+                maxlength="1000"
+                placeholder="Например, удобное время для связи"
+              ></textarea
+              ><small class="field-error" id="order-comment-error"></small>
+            </div>
+          </fieldset>
+          <label class="order-form__agreement" for="order-agreement"
+            ><input
+              id="order-agreement"
+              name="agreement"
+              type="checkbox"
+              required=""
+            /><span
+              >Согласен на учебную проверку заполненных полей. *</span
+            ></label
+          ><small class="field-error" id="order-agreement-error"></small>
+          <p class="order-form__note" id="demo-note">
+            Учебная заявка: контакты не сохраняются и не отправляются.
+            Используйте вымышленные данные. Подготовка займёт около секунды.
+          </p>
+          <div class="order-form__actions">
+            <button
+              class="button"
+              type="submit"
+              aria-describedby="demo-note"
+              disabled=""
+            >
+              Подготовить заявку ↗</button
+            ><button class="text-button" type="reset">Очистить форму</button>
+          </div>
+          <p class="form-progress" role="status" aria-live="polite"></p>
+          <noscript
+            ><p class="notice">
+              Для проверки формы включите JavaScript. Отправка отключена.
+            </p></noscript
+          >
+        </form>
+        <aside class="order-summary">
+          <p class="eyebrow">Ваш выбор</p>
+          <h2>В заявке</h2>
+          <div id="order-cart-summary"></div>
+          <a class="text-link" href="cart.html">Изменить корзину ↗</a>
+        </aside>
+      </div>
+      <section
+        class="form-success"
+        id="order-success"
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+        hidden=""
+      ></section>
+    </main>
+    <footer class="site-footer" id="contacts">
+      <div class="container site-footer__inner">
+        <div>
+          <a class="brand brand--footer" href="index.html"
+            >зелёный<span class="brand__caption"
+              >Вещи, к которым привыкаешь.</span
+            ></a
+          >
+          <p class="site-footer__note">
+            Учебный магазин. Товары, цены и условия<br />приведены для
+            демонстрации.
+          </p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Разделы главной">
+          <a href="index.html#advantages">Почему мы</a
+          ><a href="index.html#popular">Популярные товары</a
+          ><a href="index.html#faq">Вопросы и ответы</a>
+        </nav>
+        <div class="site-footer__nav">
+          <a href="contacts.html">Контакты и доставка ↗</a
+          ><a href="order.html">Форма заявки ↗</a
+          ><span>КР №4 · JavaScript · 2026</span>
+        </div>
+      </div>
+      <div class="container site-footer__bottom">
+        Киселев Максим Андреевич · ЭФБО-01-25<span
+          >Сделано для учебной практики</span
+        >
+      </div>
+    </footer>
+    <a class="back-to-top" href="#top" aria-label="Вернуться наверх">↑</a>
+  </body>
+</html>
